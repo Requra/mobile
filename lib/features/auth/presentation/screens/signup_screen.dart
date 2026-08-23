@@ -12,13 +12,13 @@ import 'package:requra/core/theme/style_manager.dart';
 
 import 'verification_screen.dart';
 import 'role_selection_screen.dart';
-import '../../widgets/auth_header.dart';
-import '../../core/global_widgets/custom_button.dart';
-import '../../core/global_widgets/custom_text_field.dart';
-import '../../widgets/password_rules_checklist.dart';
-import '../../widgets/social_auth_buttons_row.dart';
+import '../widgets/auth_header.dart';
+import 'package:requra/core/global_widgets/custom_button.dart';
+import 'package:requra/core/global_widgets/custom_text_field.dart';
+import 'package:requra/core/global_widgets/password_rules_checklist.dart';
+import '../widgets/social_auth_buttons_row.dart';
 import 'package:requra/core/global_widgets/app_snackbar.dart';
-import '../../core/global_widgets/customAppBar.dart';
+import 'package:requra/core/global_widgets/customAppBar.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});

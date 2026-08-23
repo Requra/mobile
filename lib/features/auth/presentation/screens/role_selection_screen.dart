@@ -3,16 +3,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:requra/core/global_widgets/app_snackbar.dart';
 
-import '../../core/global_widgets/custom_button.dart';
-import '../../core/global_widgets/customAppBar.dart';
-import '../../core/services/deep_link_handler.dart';
-import '../../core/services/deep_link_service.dart';
-import '../../core/theme/color_manager.dart';
-import '../../core/theme/font_manager.dart';
-import '../../core/theme/style_manager.dart';
-import '../../features/auth/presentation/cubit/auth_cubit.dart';
-import '../../features/auth/presentation/cubit/auth_state.dart';
-import '../../widgets/auth_header.dart';
+import 'package:requra/core/global_widgets/custom_button.dart';
+import 'package:requra/core/global_widgets/customAppBar.dart';
+import 'package:requra/core/services/deep_link_handler.dart';
+import 'package:requra/core/services/deep_link_service.dart';
+import 'package:requra/core/theme/color_manager.dart';
+import 'package:requra/core/theme/font_manager.dart';
+import 'package:requra/core/theme/style_manager.dart';
+import 'package:requra/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:requra/features/auth/presentation/cubit/auth_state.dart';
+import '../widgets/auth_header.dart';
 
 class RoleSelectionScreen extends StatefulWidget {
   const RoleSelectionScreen({super.key});

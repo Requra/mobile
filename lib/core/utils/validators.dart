@@ -1,4 +1,4 @@
-import 'package:requra/widgets/password_rules_checklist.dart';
+import 'package:requra/core/global_widgets/password_rules_checklist.dart';
 
 /// Centralised field-validation helpers.
 ///

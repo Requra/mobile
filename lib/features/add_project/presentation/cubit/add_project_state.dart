@@ -1,6 +1,5 @@
 import 'package:equatable/equatable.dart';
 import 'package:requra/features/project/data/models/add_project_model.dart';
-import 'package:requra/features/project/data/models/project_creation_result.dart';
 
 sealed class AddProjectState extends Equatable {
   const AddProjectState();
@@ -60,7 +59,14 @@ class AddProjectCreating extends AddProjectState {
   });
 
   @override
-  List<Object?> get props => [details, sources, projectId, progress, statusMessage, aiJobId];
+  List<Object?> get props => [
+    details,
+    sources,
+    projectId,
+    progress,
+    statusMessage,
+    aiJobId,
+  ];
 }
 
 class AddProjectSuccess extends AddProjectState {

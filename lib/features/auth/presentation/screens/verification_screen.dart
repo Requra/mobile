@@ -10,10 +10,10 @@ import 'package:requra/core/theme/color_manager.dart';
 import 'package:requra/core/theme/font_manager.dart';
 import 'package:requra/core/theme/style_manager.dart';
 
-import '../../widgets/auth_header.dart';
-import '../../core/global_widgets/custom_button.dart';
+import '../widgets/auth_header.dart';
+import 'package:requra/core/global_widgets/custom_button.dart';
 import 'package:requra/core/global_widgets/app_snackbar.dart';
-import '../../core/global_widgets/customAppBar.dart';
+import 'package:requra/core/global_widgets/customAppBar.dart';
 
 // ---------------------------------------------------------------------------
 // Mode enum — replaces the old VerificationSource so naming is consistent

@@ -657,8 +657,8 @@ class AuthService {
       return false;
     }
 
-    final bool hasTokens = _hasTokensInData(refreshResponse.data);
-    if (!hasTokens) {
+    final bool saved = await _saveTokensFromData(refreshResponse.data);
+    if (!saved) {
       await _tokenStorage.clearTokens();
       return false;
     }
@@ -666,15 +666,7 @@ class AuthService {
     return true;
   }
 
-  bool _hasTokensInData(dynamic data) {
-    if (data is! Map<String, dynamic>) {
-      return false;
-    }
 
-    final String accessToken = (data['token'] ?? '').toString().trim();
-    final String refreshToken = (data['refreshToken'] ?? '').toString().trim();
-    return accessToken.isNotEmpty;
-  }
 
   Future<bool> _saveTokensFromData(dynamic data) async {
     if (data is! Map<String, dynamic>) {
@@ -682,11 +674,10 @@ class AuthService {
     }
 
     final String accessToken = (data['token'] ?? '').toString().trim();
-    final String refreshToken = (data['refreshToken'] ?? '').toString().trim();
-
     if (accessToken.isEmpty) {
       return false;
     }
+    final String refreshToken = (data['refreshToken'] ?? '').toString().trim();
 
     await _tokenStorage.saveTokens(
       accessToken: accessToken,

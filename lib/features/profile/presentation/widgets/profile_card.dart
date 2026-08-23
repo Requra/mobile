@@ -4,7 +4,7 @@ import 'package:requra/core/theme/color_manager.dart';
 import 'package:requra/core/theme/font_manager.dart';
 import 'package:requra/core/theme/style_manager.dart';
 import 'package:requra/features/profile/presentation/widgets/profile_info_row.dart';
-import 'package:requra/widgets/action_button.dart';
+import 'package:requra/core/global_widgets/action_button.dart';
 
 class ProfileCard extends StatelessWidget {
   const ProfileCard({

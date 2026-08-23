@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:requra/screens/Home/profile/setNewPassword_screen.dart';
-import 'package:requra/screens/Home/profile/updatePassword_screen.dart';
-import 'package:requra/screens/auth/create_new_password_screen.dart';
-import 'package:requra/screens/auth/forgot_password_screen.dart';
-import 'package:requra/screens/Home/home_screen.dart';
-import 'package:requra/screens/Home/profile_screen.dart';
-import 'package:requra/screens/auth/login_screen.dart';
+import 'package:requra/features/profile/presentation/screens/setNewPassword_screen.dart';
+import 'package:requra/features/profile/presentation/screens/updatePassword_screen.dart';
+import 'package:requra/features/auth/presentation/screens/create_new_password_screen.dart';
+import 'package:requra/features/auth/presentation/screens/forgot_password_screen.dart';
+import 'package:requra/features/Dashboard/presentation/screens/home_screen.dart';
+import 'package:requra/features/profile/presentation/screens/profile_screen.dart';
+import 'package:requra/features/auth/presentation/screens/login_screen.dart';
 import 'package:requra/features/project_view/presentation/pages/project_view_screen.dart';
 import 'package:requra/features/project_view/presentation/pages/edit_project_screen.dart';
 import 'package:requra/features/project_view/domain/entities/project.dart';
@@ -14,17 +14,17 @@ import 'package:requra/features/result_view/presentation/pages/result_view_scree
 import 'package:requra/features/result_view/presentation/cubit/result_view_cubit.dart';
 import 'package:requra/features/meeting/presentation/cubit/meeting_cubit.dart';
 import 'package:requra/core/di/di_project.dart';
-import 'package:requra/screens/auth/signup_screen.dart';
-import 'package:requra/screens/auth/verification_screen.dart';
+import 'package:requra/features/auth/presentation/screens/signup_screen.dart';
+import 'package:requra/features/auth/presentation/screens/verification_screen.dart';
 import 'package:requra/features/meeting/presentation/pages/live_meeting_screen.dart';
 import 'package:requra/features/meeting/presentation/pages/meeting_finished_screen.dart';
 import 'package:requra/features/meeting/presentation/cubit/meeting_finished_cubit.dart';
 import 'package:requra/features/meeting/domain/entities/meeting_summary.dart';
-import 'package:requra/screens/Home/add_project_screen.dart';
-import 'package:requra/widgets/userstories_tabView.dart';
+import 'package:requra/features/add_project/presentation/screens/add_project_screen.dart';
+    
 import 'package:requra/features/main_layout/presentation/pages/main_navigation.dart';
-import 'package:requra/screens/splash_screen.dart';
-import 'package:requra/screens/onboarding/onboarding_screen.dart';
+import 'package:requra/features/auth/presentation/screens/splash_screen.dart';
+import 'package:requra/features/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:requra/features/meeting/presentation/pages/pre_join_meeting_screen.dart';
 import 'package:requra/features/meeting/domain/entities/meeting.dart';
 import 'package:requra/features/meeting/presentation/pages/guest_thank_you_screen.dart';
@@ -42,7 +42,7 @@ class AppRoutes {
   static const String profile = '/profile';
   static const String projectView = '/projectView';
   static const String resultView = '/resultView';
-  static const String users = '/users';
+    
   static const String resetPassword = '/resetPassword';
   static const String passwordUpdated = '/passwordUpdated';
   static const String liveMeeting = '/liveMeeting';
@@ -85,7 +85,7 @@ class AppRoutes {
           child: ResultViewScreen(project: project, initialIndex: initialIndex),
         );
       },
-      users: (_) => const UserstoriesTabview(),
+    
       resetPassword: (_) => const setNewPasswordScreen(),
       passwordUpdated: (_) => const UpdatepasswordScreen(),
       liveMeeting: (_) => const LiveMeetingScreen(),

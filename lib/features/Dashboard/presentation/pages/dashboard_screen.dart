@@ -13,7 +13,7 @@ import 'package:requra/features/project_view/presentation/helpers/project_helper
 import 'package:requra/features/project_view/presentation/widgets/project_view_widgets/project_error_state.dart';
 import 'package:requra/features/project_view/presentation/widgets/project_view_widgets/project_loading_state.dart';
 import 'package:requra/routes/app_routes.dart';
-import 'package:requra/widgets/section_label.dart';
+import 'package:requra/core/global_widgets/section_label.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});

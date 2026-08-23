@@ -49,53 +49,52 @@ class _PendingInvitationsSheetState extends State<PendingInvitationsSheet> {
   final MeetingService _service = const MeetingService();
   final Set<String> _loadingIds = {};
 
-  List<Invitation> get _pending =>
-      widget.invitations
-          .where((i) => i.status == InvitationStatus.pending)
-          .toList();
+  List<Invitation> get _pending => widget.invitations
+      .where((i) => i.status == InvitationStatus.pending)
+      .toList();
 
-  Future<void> _resend(Invitation inv) async {
-    setState(() => _loadingIds.add('resend_${inv.id}'));
-    final response = await _service.resendInvitation(
-      widget.meetingId,
-      inv.id,
-    );
-    if (!mounted) return;
-    setState(() => _loadingIds.remove('resend_${inv.id}'));
+  // Future<void> _resend(Invitation inv) async {
+  //   setState(() => _loadingIds.add('resend_${inv.id}'));
+  //   final response = await _service.resendInvitation(
+  //     widget.meetingId,
+  //     inv.id,
+  //   );
+  //   if (!mounted) return;
+  //   setState(() => _loadingIds.remove('resend_${inv.id}'));
 
-    if (response.isSuccess) {
-      AppSnackbar.showSuccess(context, 'Invitation resent to ${inv.displayName}');
-    } else {
-      _showError(response.message);
-    }
-  }
+  //   if (response.isSuccess) {
+  //     AppSnackbar.showSuccess(context, 'Invitation resent to ${inv.displayName}');
+  //   } else {
+  //     _showError(response.message);
+  //   }
+  // }
 
-  Future<void> _revoke(Invitation inv) async {
-    final confirmed = await ConfirmationSheet.show(
-      context,
-      title: 'Revoke invitation?',
-      subtitle: 'Revoke the invitation sent to ${inv.displayName}?',
-      confirmLabel: 'Revoke',
-      confirmColor: AppColors.liveRed,
-      icon: Icons.link_off_rounded,
-    );
-    if (!confirmed || !mounted) return;
+  // Future<void> _revoke(Invitation inv) async {
+  //   final confirmed = await ConfirmationSheet.show(
+  //     context,
+  //     title: 'Revoke invitation?',
+  //     subtitle: 'Revoke the invitation sent to ${inv.displayName}?',
+  //     confirmLabel: 'Revoke',
+  //     confirmColor: AppColors.liveRed,
+  //     icon: Icons.link_off_rounded,
+  //   );
+  //   if (!confirmed || !mounted) return;
 
-    setState(() => _loadingIds.add('revoke_${inv.id}'));
-    final response = await _service.revokeInvitation(
-      widget.meetingId,
-      inv.id,
-    );
-    if (!mounted) return;
-    setState(() => _loadingIds.remove('revoke_${inv.id}'));
+  //   setState(() => _loadingIds.add('revoke_${inv.id}'));
+  //   final response = await _service.revokeInvitation(
+  //     widget.meetingId,
+  //     inv.id,
+  //   );
+  //   if (!mounted) return;
+  //   setState(() => _loadingIds.remove('revoke_${inv.id}'));
 
-    if (response.isSuccess) {
-      widget.onRefresh();
-      if (mounted) Navigator.pop(context);
-    } else {
-      _showError(response.message);
-    }
-  }
+  //   if (response.isSuccess) {
+  //     widget.onRefresh();
+  //     if (mounted) Navigator.pop(context);
+  //   } else {
+  //     _showError(response.message);
+  //   }
+  // }
 
   void _showError(String message) {
     AppSnackbar.showError(context, message);
@@ -135,8 +134,11 @@ class _PendingInvitationsSheetState extends State<PendingInvitationsSheet> {
                 SizedBox(height: 20.h),
                 Row(
                   children: [
-                    Icon(Icons.mail_outline_rounded,
-                        color: AppColors.consentAmber, size: 22.r),
+                    Icon(
+                      Icons.mail_outline_rounded,
+                      color: AppColors.consentAmber,
+                      size: 22.r,
+                    ),
                     SizedBox(width: 10.w),
                     Text(
                       'Pending Invitations',
@@ -188,18 +190,21 @@ class _PendingInvitationsSheetState extends State<PendingInvitationsSheet> {
                     shrinkWrap: true,
                     padding: EdgeInsets.fromLTRB(24.w, 12.h, 24.w, 32.h),
                     itemCount: pending.length,
-                    separatorBuilder: (_, __) =>
-                        Divider(color: AppColors.meetingCardBorder, height: 24.h),
-                    itemBuilder: (_, index) =>
-                        _InvitationRow(
-                          invitation: pending[index],
-                          isResending:
-                              _loadingIds.contains('resend_${pending[index].id}'),
-                          isRevoking:
-                              _loadingIds.contains('revoke_${pending[index].id}'),
-                          onResend: () => _resend(pending[index]),
-                          onRevoke: () => _revoke(pending[index]),
-                        ),
+                    separatorBuilder: (_, __) => Divider(
+                      color: AppColors.meetingCardBorder,
+                      height: 24.h,
+                    ),
+                    itemBuilder: (_, index) => _InvitationRow(
+                      invitation: pending[index],
+                      isResending: _loadingIds.contains(
+                        'resend_${pending[index].id}',
+                      ),
+                      isRevoking: _loadingIds.contains(
+                        'revoke_${pending[index].id}',
+                      ),
+                      onResend: () {},
+                      onRevoke: () {},
+                    ),
                   ),
           ),
         ],
@@ -345,5 +350,3 @@ class _ActionButton extends StatelessWidget {
     );
   }
 }
-
-

@@ -243,7 +243,7 @@ class _LiveMeetingScreenState extends State<LiveMeetingScreen>
     await Future.wait([
       _fetchMeeting(),
       _fetchParticipants(),
-      _fetchInvitations(),
+      // _fetchInvitations(),
     ]);
 
     if (mounted) {
@@ -329,27 +329,27 @@ class _LiveMeetingScreenState extends State<LiveMeetingScreen>
     }
   }
 
-  Future<void> _fetchInvitations() async {
-    final response = await _service.getInvitations(_meetingId);
-    if (!mounted) return;
-    if (response.isSuccess) {
-      final data = response.data;
-      List? list;
-      if (data is List) {
-        list = data;
-      } else if (data is Map<String, dynamic> && data['items'] is List) {
-        list = data['items'] as List;
-      }
+  // Future<void> _fetchInvitations() async {
+  //   final response = await _service.getInvitations(_meetingId);
+  //   if (!mounted) return;
+  //   if (response.isSuccess) {
+  //     final data = response.data;
+  //     List? list;
+  //     if (data is List) {
+  //       list = data;
+  //     } else if (data is Map<String, dynamic> && data['items'] is List) {
+  //       list = data['items'] as List;
+  //     }
 
-      if (list != null) {
-        setState(() {
-          _invitations = list!
-              .map((e) => Invitation.fromJson(e as Map<String, dynamic>))
-              .toList();
-        });
-      }
-    }
-  }
+  //     if (list != null) {
+  //       setState(() {
+  //         _invitations = list!
+  //             .map((e) => Invitation.fromJson(e as Map<String, dynamic>))
+  //             .toList();
+  //       });
+  //     }
+  //   }
+  // }
 
   void _resolveCurrentUser() {
     if (_participants.isEmpty) return;
@@ -651,13 +651,19 @@ class _LiveMeetingScreenState extends State<LiveMeetingScreen>
         if (!mounted) return;
         setState(() => _leavingOrEnding = false);
         if (response.isSuccess) {
-          final isGuest = (await const SecureTokenStorage().readAccessToken()) == null && 
-                          (await const SecureTokenStorage().readGuestAccessToken()) != null;
+          final isGuest =
+              (await const SecureTokenStorage().readAccessToken()) == null &&
+              (await const SecureTokenStorage().readGuestAccessToken()) != null;
           if (isGuest) {
             await const SecureTokenStorage().clearGuestAccessToken();
             await const SecureTokenStorage().clearGuestDisplayName();
             await const SecureTokenStorage().clearGuestEmail();
-            if (mounted) Navigator.pushNamedAndRemoveUntil(context, AppRoutes.guestThankYou, (route) => false);
+            if (mounted)
+              Navigator.pushNamedAndRemoveUntil(
+                context,
+                AppRoutes.guestThankYou,
+                (route) => false,
+              );
           } else {
             Navigator.of(context).pop();
           }
@@ -679,13 +685,19 @@ class _LiveMeetingScreenState extends State<LiveMeetingScreen>
         if (!mounted) return;
         setState(() => _leavingOrEnding = false);
         if (response.isSuccess) {
-          final isGuest = (await const SecureTokenStorage().readAccessToken()) == null && 
-                          (await const SecureTokenStorage().readGuestAccessToken()) != null;
+          final isGuest =
+              (await const SecureTokenStorage().readAccessToken()) == null &&
+              (await const SecureTokenStorage().readGuestAccessToken()) != null;
           if (isGuest) {
             await const SecureTokenStorage().clearGuestAccessToken();
             await const SecureTokenStorage().clearGuestDisplayName();
             await const SecureTokenStorage().clearGuestEmail();
-            if (mounted) Navigator.pushNamedAndRemoveUntil(context, AppRoutes.guestThankYou, (route) => false);
+            if (mounted)
+              Navigator.pushNamedAndRemoveUntil(
+                context,
+                AppRoutes.guestThankYou,
+                (route) => false,
+              );
           } else {
             _navigateAway();
           }
@@ -696,20 +708,20 @@ class _LiveMeetingScreenState extends State<LiveMeetingScreen>
     }
   }
 
-  // §4 — Remove Participant (host only)
-  Future<void> _removeParticipant(Participant participant) async {
-    final response = await _service.removeParticipant(
-      _meetingId,
-      participant.id,
-    );
-    if (!mounted) return;
-    if (response.isSuccess) {
-      _fetchParticipants();
-      _showToast('${participant.displayName} removed');
-    } else {
-      _showToast(response.message);
-    }
-  }
+  // // §4 — Remove Participant (host only)
+  // Future<void> _removeParticipant(Participant participant) async {
+  //   final response = await _service.removeParticipant(
+  //     _meetingId,
+  //     participant.id,
+  //   );
+  //   if (!mounted) return;
+  //   if (response.isSuccess) {
+  //     _fetchParticipants();
+  //     _showToast('${participant.displayName} removed');
+  //   } else {
+  //     _showToast(response.message);
+  //   }
+  // }
 
   // ═══════════════════════════════════════════════════════════════════════════
   // ── Error Handling ────────────────────────────────────────────────────────
@@ -751,7 +763,9 @@ class _LiveMeetingScreenState extends State<LiveMeetingScreen>
       context: context,
       builder: (context) => AlertDialog(
         title: Text('$title Permission Required'),
-        content: Text('Please allow $title access in your device settings to use this feature.'),
+        content: Text(
+          'Please allow $title access in your device settings to use this feature.',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
@@ -784,21 +798,24 @@ class _LiveMeetingScreenState extends State<LiveMeetingScreen>
       projectName: _meeting?.projectName ?? '',
     );
 
-    final isGuest = (await const SecureTokenStorage().readAccessToken()) == null && 
-                    (await const SecureTokenStorage().readGuestAccessToken()) != null;
-                    
+    final isGuest =
+        (await const SecureTokenStorage().readAccessToken()) == null &&
+        (await const SecureTokenStorage().readGuestAccessToken()) != null;
+
     if (isGuest) {
       await const SecureTokenStorage().clearGuestAccessToken();
       await const SecureTokenStorage().clearGuestDisplayName();
       await const SecureTokenStorage().clearGuestEmail();
       if (mounted) {
-        Navigator.of(context).pushNamedAndRemoveUntil(AppRoutes.guestThankYou, (route) => false);
+        Navigator.of(
+          context,
+        ).pushNamedAndRemoveUntil(AppRoutes.guestThankYou, (route) => false);
       }
       return;
     }
 
     if (!mounted) return;
-    
+
     Navigator.of(
       context,
     ).pushReplacementNamed(AppRoutes.meetingFinished, arguments: summary);
@@ -1475,23 +1492,23 @@ class _LiveMeetingScreenState extends State<LiveMeetingScreen>
             ),
 
             // ── Remove button (host only, not own row) ──
-            if (_isHost && !isMe) ...[
-              SizedBox(width: 8.w),
-              GestureDetector(
-                onTap: () {
-                  RemoveParticipantSheet.show(
-                    context,
-                    participant: p,
-                    onConfirm: () => _removeParticipant(p),
-                  );
-                },
-                child: Icon(
-                  Icons.person_remove_outlined,
-                  color: Colors.white24,
-                  size: 20.r,
-                ),
-              ),
-            ],
+            // if (_isHost && !isMe) ...[
+            // SizedBox(width: 8.w),
+            // GestureDetector(
+            //   onTap: () {
+            //     RemoveParticipantSheet.show(
+            //       context,
+            //       participant: p,
+            //       onConfirm: () => _removeParticipant(p),
+            //     );
+            //   },
+            //   child: Icon(
+            //     Icons.person_remove_outlined,
+            //     color: Colors.white24,
+            //     size: 20.r,
+            //   ),
+            // ),
+            //],
           ],
         ),
       ),
@@ -1507,7 +1524,7 @@ class _LiveMeetingScreenState extends State<LiveMeetingScreen>
             context,
             meetingId: _meetingId,
             invitations: _invitations,
-            onRefresh: _fetchInvitations,
+            onRefresh: _fetchMeeting,
           );
         },
         child: Container(

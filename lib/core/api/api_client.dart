@@ -7,6 +7,7 @@ import 'package:requra/core/global_widgets/app_snackbar.dart';
 
 class ApiClient {
   late Dio _dio;
+  bool _isRefreshing = false;
 
   ApiClient() {
     _dio = Dio(
@@ -34,7 +35,13 @@ class ApiClient {
         onResponse: (response, handler) {
           return handler.next(response);
         },
-        onError: (DioException e, handler) {
+        onError: (DioException e, handler) async {
+          // Attempt token refresh on 401 before giving up
+          if (e.response?.statusCode == 401 && !_isRefreshing) {
+            final retried = await _tryRefreshAndRetry(e, handler);
+            if (retried) return;
+          }
+
           String message;
 
           switch (e.type) {
@@ -106,6 +113,73 @@ class ApiClient {
     );
   }
 
+  /// Attempts to refresh the access token and retry the failed request.
+  /// Returns true if the retry was handled (success or fail), false if
+  /// refresh was not possible and normal error handling should continue.
+  Future<bool> _tryRefreshAndRetry(
+    DioException error,
+    ErrorInterceptorHandler handler,
+  ) async {
+    _isRefreshing = true;
+    try {
+      final tokenStorage = const SecureTokenStorage();
+      final refreshToken = await tokenStorage.readRefreshToken();
+
+      if (refreshToken == null || refreshToken.trim().isEmpty) {
+        return false;
+      }
+
+      // Call the refresh endpoint directly (bypasses interceptors)
+      final refreshDio = Dio(BaseOptions(
+        baseUrl: ApiConstants.baseUrl,
+        connectTimeout: const Duration(seconds: 10),
+        receiveTimeout: const Duration(seconds: 10),
+        headers: {'Content-Type': 'application/json'},
+      ));
+
+      final response = await refreshDio.post(
+        ApiConstants.refreshToken,
+        data: {'refreshToken': refreshToken.trim()},
+      );
+
+      final data = response.data;
+      if (data is Map<String, dynamic>) {
+        final isSuccess = data['isSuccess'] == true || data['success'] == true;
+        final responseData = data['data'];
+
+        if (isSuccess && responseData is Map<String, dynamic>) {
+          final newAccessToken =
+              (responseData['token'] ?? '').toString().trim();
+          final newRefreshToken =
+              (responseData['refreshToken'] ?? '').toString().trim();
+
+          if (newAccessToken.isNotEmpty) {
+            await tokenStorage.saveTokens(
+              accessToken: newAccessToken,
+              refreshToken: newRefreshToken,
+            );
+
+            // Retry the original request with the new token
+            final opts = error.requestOptions;
+            opts.headers['Authorization'] = 'Bearer $newAccessToken';
+
+            final retryResponse = await _dio.fetch(opts);
+            handler.resolve(retryResponse);
+            return true;
+          }
+        }
+      }
+
+      return false;
+    } on DioException {
+      return false;
+    } catch (_) {
+      return false;
+    } finally {
+      _isRefreshing = false;
+    }
+  }
+
   void _handleUnauthorized() async {
     final tokenStorage = const SecureTokenStorage();
     await tokenStorage.clearTokens();
@@ -124,3 +198,4 @@ class ApiClient {
 
   Dio get dio => _dio;
 }
+

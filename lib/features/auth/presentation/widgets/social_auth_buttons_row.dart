@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:requra/core/theme/color_manager.dart';
 import 'package:requra/core/theme/font_manager.dart';
 import 'package:requra/core/theme/style_manager.dart';
-
-import '../core/theme/color_manager.dart';
 
 class SocialAuthButtonsRow extends StatelessWidget {
   const SocialAuthButtonsRow({
@@ -20,9 +19,7 @@ class SocialAuthButtonsRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final borderStyle = OutlinedButton.styleFrom(
       side: BorderSide(color: AppColors.lightgrey),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10.r),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
       padding: EdgeInsets.symmetric(vertical: 12.h),
       backgroundColor: AppColors.white,
     );
@@ -34,7 +31,13 @@ class SocialAuthButtonsRow extends StatelessWidget {
             const Expanded(child: Divider()),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 12.w),
-              child: Text('or continue with' , style: boldStyle(fontSize: FontSize.font12, color: AppColors.black),),
+              child: Text(
+                'or continue with',
+                style: boldStyle(
+                  fontSize: FontSize.font12,
+                  color: AppColors.black,
+                ),
+              ),
             ),
             const Expanded(child: Divider()),
           ],
@@ -51,8 +54,9 @@ class SocialAuthButtonsRow extends StatelessWidget {
                     height: 20.sp,
                     child: CircularProgressIndicator(
                       strokeWidth: 2,
-                      valueColor:
-                          AlwaysStoppedAnimation<Color>(AppColors.primary),
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                        AppColors.primary,
+                      ),
                     ),
                   )
                 : ShaderMask(

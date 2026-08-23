@@ -3,15 +3,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:requra/core/utils/validators.dart';
 import 'package:requra/features/auth/presentation/cubit/forgot_password_cubit.dart';
-import 'package:requra/screens/auth/reset_password_successfully_screen.dart';
+import 'package:requra/features/auth/presentation/screens/reset_password_successfully_screen.dart';
 import 'package:requra/core/theme/color_manager.dart';
 
-import '../../widgets/auth_header.dart';
-import '../../core/global_widgets/custom_button.dart';
-import '../../core/global_widgets/custom_text_field.dart';
-import '../../widgets/password_rules_checklist.dart';
+import '../widgets/auth_header.dart';
+import 'package:requra/core/global_widgets/custom_button.dart';
+import 'package:requra/core/global_widgets/custom_text_field.dart';
+import 'package:requra/core/global_widgets/password_rules_checklist.dart';
 import 'package:requra/core/global_widgets/app_snackbar.dart';
-import '../../core/global_widgets/customAppBar.dart';
+import 'package:requra/core/global_widgets/customAppBar.dart';
 
 class CreateNewPasswordScreen extends StatefulWidget {
   const CreateNewPasswordScreen({super.key});

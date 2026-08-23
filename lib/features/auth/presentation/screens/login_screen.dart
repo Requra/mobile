@@ -12,12 +12,12 @@ import 'package:requra/core/theme/style_manager.dart';
 import 'forgot_password_screen.dart';
 import 'verification_screen.dart';
 import 'role_selection_screen.dart';
-import '../../widgets/auth_header.dart';
-import '../../core/global_widgets/custom_button.dart';
-import '../../core/global_widgets/custom_text_field.dart';
-import '../../widgets/social_auth_buttons_row.dart';
+import '../widgets/auth_header.dart';
+import 'package:requra/core/global_widgets/custom_button.dart';
+import 'package:requra/core/global_widgets/custom_text_field.dart';
+import '../widgets/social_auth_buttons_row.dart';
 import 'package:requra/core/global_widgets/app_snackbar.dart';
-import '../../core/global_widgets/customAppBar.dart';
+import 'package:requra/core/global_widgets/customAppBar.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});

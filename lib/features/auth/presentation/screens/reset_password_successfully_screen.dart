@@ -4,9 +4,9 @@ import 'package:requra/core/theme/color_manager.dart';
 import 'package:requra/core/theme/font_manager.dart';
 import 'package:requra/core/theme/style_manager.dart';
 
-import '../../widgets/auth_header.dart';
-import '../../core/global_widgets/custom_button.dart';
-import '../../core/global_widgets/customAppBar.dart';
+import '../widgets/auth_header.dart';
+import 'package:requra/core/global_widgets/custom_button.dart';
+import 'package:requra/core/global_widgets/customAppBar.dart';
 
 class ResetPasswordSuccessfullyScreen extends StatelessWidget {
   const ResetPasswordSuccessfullyScreen({super.key});

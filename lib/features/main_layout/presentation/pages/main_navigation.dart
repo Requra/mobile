@@ -4,7 +4,7 @@ import 'package:requra/core/di/di_project.dart';
 import 'package:requra/features/Dashboard/presentation/cubit/dashboard_cubit.dart';
 import 'package:requra/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:requra/features/Dashboard/presentation/pages/dashboard_screen.dart';
-import 'package:requra/screens/Home/profile_screen.dart';
+import 'package:requra/features/profile/presentation/screens/profile_screen.dart';
 import 'package:requra/features/project_view/presentation/pages/project_view_screen.dart';
 import 'package:requra/core/theme/color_manager.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

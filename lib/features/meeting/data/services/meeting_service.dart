@@ -95,114 +95,114 @@ class MeetingService {
     );
   }
 
-  /// DELETE /api/meetings/{meetingId}/participants/{participantId}  (Spec #19)
-  Future<AuthResponse> removeParticipant(
-    String meetingId,
-    String participantId,
-  ) {
-    return _delete(
-      endpoint:
-          '${ApiConstants.realMeetingsBase}/meetings/$meetingId/participants/$participantId',
-    );
-  }
+  // /// DELETE /api/meetings/{meetingId}/participants/{participantId}  (Spec #19)
+  // Future<AuthResponse> removeParticipant(
+  //   String meetingId,
+  //   String participantId,
+  // ) {
+  //   return _delete(
+  //     endpoint:
+  //         '${ApiConstants.realMeetingsBase}/meetings/$meetingId/participants/$participantId',
+  //   );
+  // }
 
-  // ── Invitations ───────────────────────────────────────────────────────────
+  // // ── Invitations ───────────────────────────────────────────────────────────
 
-  /// GET /api/v1/meetings/:meetingId/invitations
-  Future<AuthResponse> getInvitations(String meetingId) {
-    return _get(
-      endpoint: '${ApiConstants.meetingsBase}/meetings/$meetingId/invitations',
-    );
-  }
+  // /// GET /api/v1/meetings/:meetingId/invitations
+  // Future<AuthResponse> getInvitations(String meetingId) {
+  //   return _get(
+  //     endpoint: '${ApiConstants.meetingsBase}/meetings/$meetingId/invitations',
+  //   );
+  // }
 
-  /// POST /api/v1/meetings/:meetingId/invitations/project-members
-  Future<AuthResponse> inviteProjectMembers(
-    String meetingId,
-    List<String> memberIds,
-    String role,
-  ) {
-    return _post(
-      endpoint:
-          '${ApiConstants.meetingsBase}/meetings/$meetingId/invitations/project-members',
-      body: <String, dynamic>{'memberIds': memberIds, 'role': role, 'platform': 'Mobile'},
-    );
-  }
+  // /// POST /api/v1/meetings/:meetingId/invitations/project-members
+  // Future<AuthResponse> inviteProjectMembers(
+  //   String meetingId,
+  //   List<String> memberIds,
+  //   String role,
+  // ) {
+  //   return _post(
+  //     endpoint:
+  //         '${ApiConstants.meetingsBase}/meetings/$meetingId/invitations/project-members',
+  //     body: <String, dynamic>{'memberIds': memberIds, 'role': role, 'platform': 'Mobile'},
+  //   );
+  // }
 
-  /// POST /api/v1/meetings/:meetingId/invitations/stakeholders
-  Future<AuthResponse> inviteStakeholders(
-    String meetingId, {
-    List<String>? stakeholderIds,
-    List<Map<String, String>>? newStakeholders,
-    String role = 'PARTICIPANT',
-  }) {
-    final Map<String, dynamic> body = <String, dynamic>{
-      'role': role,
-      'platform': 'Mobile',
-    };
-    if (stakeholderIds != null && stakeholderIds.isNotEmpty) {
-      body['stakeholderIds'] = stakeholderIds;
-    }
-    if (newStakeholders != null && newStakeholders.isNotEmpty) {
-      body['stakeholders'] = newStakeholders;
-      body['createIfNotExists'] = true;
-    }
-    return _post(
-      endpoint:
-          '${ApiConstants.meetingsBase}/meetings/$meetingId/invitations/stakeholders',
-      body: body,
-    );
-  }
+  // /// POST /api/v1/meetings/:meetingId/invitations/stakeholders
+  // Future<AuthResponse> inviteStakeholders(
+  //   String meetingId, {
+  //   List<String>? stakeholderIds,
+  //   List<Map<String, String>>? newStakeholders,
+  //   String role = 'PARTICIPANT',
+  // }) {
+  //   final Map<String, dynamic> body = <String, dynamic>{
+  //     'role': role,
+  //     'platform': 'Mobile',
+  //   };
+  //   if (stakeholderIds != null && stakeholderIds.isNotEmpty) {
+  //     body['stakeholderIds'] = stakeholderIds;
+  //   }
+  //   if (newStakeholders != null && newStakeholders.isNotEmpty) {
+  //     body['stakeholders'] = newStakeholders;
+  //     body['createIfNotExists'] = true;
+  //   }
+  //   return _post(
+  //     endpoint:
+  //         '${ApiConstants.meetingsBase}/meetings/$meetingId/invitations/stakeholders',
+  //     body: body,
+  //   );
+  // }
 
-  /// POST /api/v1/meetings/:meetingId/invitations/guests
-  Future<AuthResponse> inviteGuests(
-    String meetingId,
-    List<Map<String, String>> guests,
-    String role,
-    String expiresAt,
-  ) {
-    return _post(
-      endpoint:
-          '${ApiConstants.meetingsBase}/meetings/$meetingId/invitations/guests',
-      body: <String, dynamic>{
-        'guests': guests,
-        'role': role,
-        'expiresAt': expiresAt,
-        'platform': 'Mobile',
-      },
-    );
-  }
+  // /// POST /api/v1/meetings/:meetingId/invitations/guests
+  // Future<AuthResponse> inviteGuests(
+  //   String meetingId,
+  //   List<Map<String, String>> guests,
+  //   String role,
+  //   String expiresAt,
+  // ) {
+  //   return _post(
+  //     endpoint:
+  //         '${ApiConstants.meetingsBase}/meetings/$meetingId/invitations/guests',
+  //     body: <String, dynamic>{
+  //       'guests': guests,
+  //       'role': role,
+  //       'expiresAt': expiresAt,
+  //       'platform': 'Mobile',
+  //     },
+  //   );
+  // }
 
-  /// POST /api/v1/meetings/:meetingId/invitations/:invitationId/resend
-  Future<AuthResponse> resendInvitation(String meetingId, String invitationId) {
-    return _post(
-      endpoint:
-          '${ApiConstants.meetingsBase}/meetings/$meetingId/invitations/$invitationId/resend?platform=Mobile',
-      body: <String, dynamic>{},
-    );
-  }
+  // /// POST /api/v1/meetings/:meetingId/invitations/:invitationId/resend
+  // Future<AuthResponse> resendInvitation(String meetingId, String invitationId) {
+  //   return _post(
+  //     endpoint:
+  //         '${ApiConstants.meetingsBase}/meetings/$meetingId/invitations/$invitationId/resend?platform=Mobile',
+  //     body: <String, dynamic>{},
+  //   );
+  // }
 
-  /// DELETE /api/v1/meetings/:meetingId/invitations/:invitationId
-  Future<AuthResponse> revokeInvitation(String meetingId, String invitationId) {
-    return _delete(
-      endpoint:
-          '${ApiConstants.meetingsBase}/meetings/$meetingId/invitations/$invitationId',
-    );
-  }
+  // /// DELETE /api/v1/meetings/:meetingId/invitations/:invitationId
+  // Future<AuthResponse> revokeInvitation(String meetingId, String invitationId) {
+  //   return _delete(
+  //     endpoint:
+  //         '${ApiConstants.meetingsBase}/meetings/$meetingId/invitations/$invitationId',
+  //   );
+  // }
 
   // ── Meeting Invitations ───────────────────────────────────────────────────
 
   /// GET /api/meeting-invitations/{token}
   Future<AuthResponse> previewInvitation(String token) {
-    return _get(
-      endpoint: ApiConstants.previewInvitation(token),
-    );
+    return _get(endpoint: ApiConstants.previewInvitation(token));
   }
 
   /// POST /api/meeting-invitations/{token}/accept
   Future<AuthResponse> acceptInvitation(String token, {String? displayName}) {
     return _post(
       endpoint: ApiConstants.acceptInvitation(token),
-      body: displayName != null ? <String, dynamic>{'displayName': displayName} : <String, dynamic>{},
+      body: displayName != null
+          ? <String, dynamic>{'displayName': displayName}
+          : <String, dynamic>{},
     );
   }
 
@@ -300,19 +300,19 @@ class MeetingService {
 
   // ── Project Members / Stakeholders (for invite flow) ──────────────────────
 
-  /// GET /api/v1/projects/:projectId/members
-  Future<AuthResponse> getProjectMembers(String projectId) {
-    return _get(
-      endpoint: '${ApiConstants.meetingsBase}/projects/$projectId/members',
-    );
-  }
+  // /// GET /api/v1/projects/:projectId/members
+  // Future<AuthResponse> getProjectMembers(String projectId) {
+  //   return _get(
+  //     endpoint: '${ApiConstants.meetingsBase}/projects/$projectId/members',
+  //   );
+  // }
 
-  /// GET /api/v1/projects/:projectId/stakeholders
-  Future<AuthResponse> getProjectStakeholders(String projectId) {
-    return _get(
-      endpoint: '${ApiConstants.meetingsBase}/projects/$projectId/stakeholders',
-    );
-  }
+  // /// GET /api/v1/projects/:projectId/stakeholders
+  // Future<AuthResponse> getProjectStakeholders(String projectId) {
+  //   return _get(
+  //     endpoint: '${ApiConstants.meetingsBase}/projects/$projectId/stakeholders',
+  //   );
+  // }
 
   // ═══════════════════════════════════════════════════════════════════════════
   // ── Private HTTP helpers (mirrors AuthService pattern) ─────────────────────
@@ -442,10 +442,7 @@ class MeetingService {
       "language": "En",
     };
 
-    return _post(
-      endpoint: ApiConstants.startAiRun(projectId),
-      body: payload,
-    );
+    return _post(endpoint: ApiConstants.startAiRun(projectId), body: payload);
   }
 
   /// GET /api/projects/{projectId}/ai/runs/{runId}
@@ -453,9 +450,7 @@ class MeetingService {
     required String projectId,
     required String runId,
   }) async {
-    return _get(
-      endpoint: ApiConstants.getAiRunProgress(projectId, runId),
-    );
+    return _get(endpoint: ApiConstants.getAiRunProgress(projectId, runId));
   }
 
   // ── Helpers ───────────────────────────────────────────────────────────────

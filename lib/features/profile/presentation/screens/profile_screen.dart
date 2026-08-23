@@ -12,10 +12,10 @@ import 'package:requra/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:requra/features/profile/presentation/widgets/danger_zone_card.dart';
 import 'package:requra/features/profile/presentation/widgets/profile_card.dart';
 import 'package:requra/core/global_widgets/customAppBar.dart';
-import 'package:requra/widgets/section_label.dart';
+import 'package:requra/core/global_widgets/section_label.dart';
 import 'package:requra/features/subscription/presentation/cubit/subscription_cubit.dart';
 import 'package:requra/features/subscription/presentation/widgets/premium_banner_widget.dart';
-import 'package:requra/widgets/settings_tile.dart';
+import 'package:requra/features/profile/presentation/widgets/settings_tile.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});

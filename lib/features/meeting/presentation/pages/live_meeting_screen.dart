@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:camera/camera.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:requra/core/storage/secure_token_storage.dart';
 
 import 'package:requra/features/meeting/data/models/meeting_models.dart';
@@ -655,6 +656,7 @@ class _LiveMeetingScreenState extends State<LiveMeetingScreen>
           if (isGuest) {
             await const SecureTokenStorage().clearGuestAccessToken();
             await const SecureTokenStorage().clearGuestDisplayName();
+            await const SecureTokenStorage().clearGuestEmail();
             if (mounted) Navigator.pushNamedAndRemoveUntil(context, AppRoutes.guestThankYou, (route) => false);
           } else {
             Navigator.of(context).pop();
@@ -682,6 +684,7 @@ class _LiveMeetingScreenState extends State<LiveMeetingScreen>
           if (isGuest) {
             await const SecureTokenStorage().clearGuestAccessToken();
             await const SecureTokenStorage().clearGuestDisplayName();
+            await const SecureTokenStorage().clearGuestEmail();
             if (mounted) Navigator.pushNamedAndRemoveUntil(context, AppRoutes.guestThankYou, (route) => false);
           } else {
             _navigateAway();
@@ -742,6 +745,30 @@ class _LiveMeetingScreenState extends State<LiveMeetingScreen>
     }
   }
 
+  Future<void> _showPermissionDialog(String title) async {
+    if (!mounted) return;
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text('$title Permission Required'),
+        content: Text('Please allow $title access in your device settings to use this feature.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+              openAppSettings();
+            },
+            child: const Text('Open Settings'),
+          ),
+        ],
+      ),
+    );
+  }
+
   void _showToast(String message) {
     if (!mounted) return;
     AppSnackbar.showSuccess(context, message);
@@ -763,6 +790,7 @@ class _LiveMeetingScreenState extends State<LiveMeetingScreen>
     if (isGuest) {
       await const SecureTokenStorage().clearGuestAccessToken();
       await const SecureTokenStorage().clearGuestDisplayName();
+      await const SecureTokenStorage().clearGuestEmail();
       if (mounted) {
         Navigator.of(context).pushNamedAndRemoveUntil(AppRoutes.guestThankYou, (route) => false);
       }
@@ -872,7 +900,17 @@ class _LiveMeetingScreenState extends State<LiveMeetingScreen>
               recordingStatus: _recording?.status ?? _meeting?.recordingStatus,
               isRecordingLoading: _recordingLoading,
               localVolumeStream: _agoraService.localVolumeStream,
-              onMuteToggle: () {
+              onMuteToggle: () async {
+                if (_isMuted) {
+                  final status = await Permission.microphone.status;
+                  if (!status.isGranted) {
+                    final newStatus = await Permission.microphone.request();
+                    if (!newStatus.isGranted) {
+                      _showPermissionDialog('Microphone');
+                      return;
+                    }
+                  }
+                }
                 final newMuted = !_isMuted;
                 setState(() => _isMuted = newMuted);
                 _agoraService.muteLocalAudio(newMuted);

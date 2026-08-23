@@ -165,7 +165,13 @@ class _PreJoinMeetingScreenState extends State<PreJoinMeetingScreen> {
       final jwtDisplayName = await _tokenStorage.readDisplayName();
       final guestDisplayName = await _tokenStorage.readGuestDisplayName();
       final displayName = jwtDisplayName ?? guestDisplayName ?? 'User';
-      final email = await _tokenStorage.readEmail() ?? '';
+      
+      final jwtEmail = await _tokenStorage.readEmail();
+      final guestEmail = await _tokenStorage.readGuestEmail();
+      final email = jwtEmail ?? guestEmail ?? '';
+
+      debugPrint('[JOIN] displayName="$displayName" (jwt=$jwtDisplayName, guest=$guestDisplayName)');
+      debugPrint('[JOIN] email="$email" (jwt=$jwtEmail, guest=$guestEmail)');
 
       final response = await _meetingService.joinMeeting(
         widget.meeting.id,

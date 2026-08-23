@@ -9,6 +9,7 @@ class SecureTokenStorage {
   static const String _refreshTokenKey = 'refresh_token';
   static const String _guestAccessTokenKey = 'guest_access_token';
   static const String _guestDisplayNameKey = 'guest_display_name';
+  static const String _guestEmailKey = 'guest_email';
 
   final FlutterSecureStorage _secureStorage;
 
@@ -61,6 +62,18 @@ class SecureTokenStorage {
 
   Future<void> clearGuestDisplayName() {
     return _secureStorage.delete(key: _guestDisplayNameKey);
+  }
+
+  Future<void> writeGuestEmail(String email) {
+    return _secureStorage.write(key: _guestEmailKey, value: email);
+  }
+
+  Future<String?> readGuestEmail() {
+    return _secureStorage.read(key: _guestEmailKey);
+  }
+
+  Future<void> clearGuestEmail() {
+    return _secureStorage.delete(key: _guestEmailKey);
   }
 
   Future<String?> readUserId() async {

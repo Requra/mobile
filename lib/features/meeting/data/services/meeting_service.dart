@@ -251,7 +251,9 @@ class MeetingService {
     final Uri uri = Uri.parse(ApiConstants.uploadChunk(recordingId));
 
     try {
-      final String? token = await _tokenStorage.readAccessToken();
+      String? token = await _tokenStorage.readAccessToken();
+      // Fallback to guest access token for guest users
+      token ??= await _tokenStorage.readGuestAccessToken();
       final Map<String, String> headers = <String, String>{
         'Accept': 'application/json',
       };
@@ -469,7 +471,9 @@ class MeetingService {
       'Accept': 'application/json',
     };
     if (includeAuth) {
-      final String? token = await _tokenStorage.readAccessToken();
+      String? token = await _tokenStorage.readAccessToken();
+      // Fallback to guest access token for guest users
+      token ??= await _tokenStorage.readGuestAccessToken();
       if (token != null && token.trim().isNotEmpty) {
         headers['Authorization'] = 'Bearer ${token.trim()}';
       }

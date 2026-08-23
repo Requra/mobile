@@ -34,35 +34,48 @@ class DeepLinkHandler {
       await _showGuestInvitationDialog(context, link, data);
       return true;
     } else {
-      // Normal member meeting link
-      // 1. Check auth
+      // Normal meeting link — anyone can join if logged in
+      // 1. Check auth (needed to get user's displayName & email from JWT)
       final token = await _tokenStorage.readAccessToken();
       if (token == null || token.isEmpty) {
         DeepLinkService.instance.savePending(link);
         return false; // caller should redirect to login
       }
 
-      // 2. Fetch meeting details
+      // 2. Try to fetch meeting details (may fail if user is not a project member)
       final response = await _meetingService.getMeeting(link.meetingId);
 
-      if (!response.isSuccess) {
-        AppSnackbar.showError(context, "You are not allowed to join this meeting");
-        return true;
-      }
-
-      // 4. Build Meeting entity & check status
-      try {
-        final meeting = MeetingModel.fromJson(response.data);
-        if (meeting.status.toLowerCase() == 'ended' || meeting.status.toLowerCase() == 'cancelled') {
-          AppSnackbar.showError(context, 'This meeting has ${meeting.status.toLowerCase()}');
+      MeetingModel meeting;
+      if (response.isSuccess) {
+        try {
+          meeting = MeetingModel.fromJson(response.data);
+          if (meeting.status.toLowerCase() == 'ended' || meeting.status.toLowerCase() == 'cancelled') {
+            AppSnackbar.showError(context, 'This meeting has ${meeting.status.toLowerCase()}');
+            return true;
+          }
+        } catch (e) {
+          AppSnackbar.showError(context, "Failed to load meeting details");
           return true;
         }
-
-        // 5. Show Invitation Dialog
-        await _showInvitationDialog(context, meeting);
-      } catch (e) {
-        AppSnackbar.showError(context, "Failed to load meeting details");
+      } else {
+        // User is not a project member but can still join — create minimal meeting
+        meeting = MeetingModel(
+          id: link.meetingId,
+          projectId: '',
+          title: 'Meeting',
+          description: '',
+          status: 'Live',
+          joinUrl: '',
+          scheduledAt: null,
+          startedAt: null,
+          endedAt: null,
+          createdAt: DateTime.now(),
+          participantsCount: 0,
+        );
       }
+
+      // 3. Show invitation dialog — user can join from here
+      await _showInvitationDialog(context, meeting);
       return true;
     }
   }
@@ -324,12 +337,16 @@ class DeepLinkHandler {
                             ),
                             onPressed: isAccepting ? null : () async {
                               setState(() => isAccepting = true);
+                              
+                              // Always store guest info from preview data first
+                              await _tokenStorage.writeGuestDisplayName(previewData['inviteeDisplayName'] ?? 'Guest');
+                              await _tokenStorage.writeGuestEmail(previewData['inviteeEmail'] ?? '');
+                              
                               final acceptResponse = await _meetingService.acceptInvitation(link.token!);
                               if (acceptResponse.isSuccess) {
                                 final acceptData = acceptResponse.data as Map<String, dynamic>;
                                 if (acceptData['guestAccessToken'] != null) {
                                   await _tokenStorage.writeGuestAccessToken(acceptData['guestAccessToken']);
-                                  await _tokenStorage.writeGuestDisplayName(previewData['inviteeDisplayName'] ?? 'Guest');
                                 }
                                 
                                 final meeting = MeetingModel(

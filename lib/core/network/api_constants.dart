@@ -33,6 +33,18 @@ class ApiConstants {
       'https://requra-ai.runasp.net/api/Auth/otp/resend';
   static const String logout = 'https://requra-ai.runasp.net/api/Auth/logout';
 
+  // ── Billing & Subscriptions ──
+  static const String stripeBase = 'https://requra-ai.runasp.net/api/stripe';
+  static const String checkoutSession = '$stripeBase/checkout-session';
+  static const String customerPortal = '$stripeBase/customer-portal';
+
+  static const String subscriptionsBase = 'https://requra-ai.runasp.net/api/subscriptions';
+  static const String subscriptionMe = '$subscriptionsBase/me';
+  static const String ensureSubscription = '$subscriptionsBase/me/ensure';
+  static const String activateStarter = '$subscriptionsBase/me/starter';
+  static const String hasProfessionalAccess = '$subscriptionsBase/me/has-professional-access';
+  static const String canCreateProject = '$subscriptionsBase/me/can-create-project';
+
   // ── Meeting (v1 mock API — kept for backward compatibility) ──
   static const String meetingsBase = 'https://requra-ai.runasp.net/api';
 

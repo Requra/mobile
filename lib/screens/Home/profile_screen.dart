@@ -13,6 +13,8 @@ import 'package:requra/features/profile/presentation/widgets/danger_zone_card.da
 import 'package:requra/features/profile/presentation/widgets/profile_card.dart';
 import 'package:requra/core/global_widgets/customAppBar.dart';
 import 'package:requra/widgets/section_label.dart';
+import 'package:requra/features/subscription/presentation/cubit/subscription_cubit.dart';
+import 'package:requra/features/subscription/presentation/widgets/premium_banner_widget.dart';
 import 'package:requra/widgets/settings_tile.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -20,7 +22,10 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const _ProfileView();
+    return BlocProvider(
+      create: (context) => sl<SubscriptionCubit>()..loadSubscription(),
+      child: const _ProfileView(),
+    );
   }
 }
 
@@ -182,8 +187,12 @@ class _ProfileViewState extends State<_ProfileView> {
                                   ),
                                 ),
                               SizedBox(height: 16.h),
+                              
+                              const PremiumBannerWidget(),
+                              
                               const SectionLabel(label: 'ACCOUNT'),
                               SizedBox(height: 10.h),
+
                               SettingsTile(
                                 title: 'Email',
                                 subtitle:

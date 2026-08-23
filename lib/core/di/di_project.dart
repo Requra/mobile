@@ -54,6 +54,14 @@ import 'package:requra/features/clickup/data/repositories/clickup_repository_imp
 import 'package:requra/features/clickup/domain/repositories/clickup_repository.dart';
 import 'package:requra/features/clickup/domain/usecases/clickup_usecases.dart';
 import 'package:requra/features/clickup/presentation/cubit/clickup_cubit.dart';
+
+// Subscription
+import 'package:requra/features/subscription/data/datasource/subscription_remote_data_source.dart';
+import 'package:requra/features/subscription/data/repositories/subscription_repository_impl.dart';
+import 'package:requra/features/subscription/domain/repositories/subscription_repository.dart';
+import 'package:requra/features/subscription/domain/usecases/subscription_usecases.dart';
+import 'package:requra/features/subscription/presentation/cubit/subscription_cubit.dart';
+
 final sl = GetIt.instance;
 
 void initProjectDI() {
@@ -247,6 +255,29 @@ void initProjectDI() {
         completeCallbackUseCase: sl(),
         disconnectUseCase: sl(),
         pushApprovedUseCase: sl(),
+      ));
+
+  // ── Subscription ──
+  // Data Source
+  sl.registerLazySingleton<SubscriptionRemoteDataSource>(
+      () => SubscriptionRemoteDataSourceImpl(apiClient: sl()));
+
+  // Repository
+  sl.registerLazySingleton<SubscriptionRepository>(
+      () => SubscriptionRepositoryImpl(remoteDataSource: sl()));
+
+  // Use Cases
+  sl.registerLazySingleton(() => GetSubscriptionInfoUseCase(sl()));
+  sl.registerLazySingleton(() => CreateCheckoutSessionUseCase(sl()));
+  sl.registerLazySingleton(() => CreateCustomerPortalSessionUseCase(sl()));
+  sl.registerLazySingleton(() => ActivateStarterTierUseCase(sl()));
+
+  // Cubit
+  sl.registerFactory(() => SubscriptionCubit(
+        getSubscriptionInfo: sl(),
+        createCheckoutSession: sl(),
+        createCustomerPortalSession: sl(),
+        activateStarterTier: sl(),
       ));
 }
 
